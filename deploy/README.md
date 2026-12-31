@@ -360,6 +360,7 @@ Antigravity 桌面版与 CLI 共用 `~/.gemini/config/config.json`（Windows 为
 ### 导入 CC Switch
 
 点「导入到」后选择 CC Switch，导入当前平台的客户端配置和日／周额度查询，默认每 30 分钟刷新。密钥列表的更多菜单和密钥创建成功弹窗也支持直接导入，可在工具选择框切换平台。
+要在另一台电脑上导入，点击 CC Switch 行的「复制导入链接」，在目标电脑上打开链接。本机不会启动 CC Switch。链接含完整密钥，请仅发送给可信的人。
 Antigravity 导入为 CC Switch 的 CLI 供应商卡片，模型使用显示名 `Gemini 4 Neon (High)`，从卡片打开终端即可使用。桌面版和独立启动的 CLI 使用 [Antigravity 共享网关配置](#antigravity)。
 查询地址和凭据随导入生成，在 CC Switch 中修改 Provider 的地址或 Key 后，需重新导入以同步用量查询。
 导入不包含 [Codex 模板](#configtoml)中的远程压缩、异步压缩、原生生图、WebSocket 和语音设置。需要这些设置时，按模板直连 CPR，

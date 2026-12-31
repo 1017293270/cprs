@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CcSwitchImportAction } from './client'
 import type { BuiltinProvider } from '@/providers/catalog'
 import { ZButton, ZDialog, ZIconButton, ZScrollbar, ZSwitch } from '@codex-proxy/ui'
 import { Copy, Upload } from '@lucide/vue'
@@ -6,13 +7,14 @@ import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ClientImportModal from '@/components/ClientImportModal.vue'
 import ProviderSelect from '@/components/ProviderSelect.vue'
-import { buildCcSwitchImportDeeplink, buildClientConfig, resolveServiceRootUrl } from './client'
+import { buildClientConfig, resolveServiceRootUrl, useCcSwitchImport } from './client'
 
 const props = defineProps<{ title?: string, apiKey: { name?: string, key?: string } | null }>()
 const emit = defineEmits<{ copy: [text: string], closed: [] }>()
 const open = defineModel<boolean>({ default: false })
 const { t } = useI18n({ useScope: 'global' })
 const showImport = shallowRef(false)
+const importToCcSwitch = useCcSwitchImport()
 const key = computed(() => props.apiKey?.key ?? '')
 const provider = shallowRef<BuiltinProvider>('openai')
 const ws = shallowRef(false)
@@ -24,11 +26,11 @@ const config = computed(() => buildClientConfig({
   websocketEnabled: ws.value,
 }))
 
-function importToClient() {
+function importToClient(selectedProvider: BuiltinProvider, action: CcSwitchImportAction) {
   if (!key.value)
     return
-  window.location.href = buildCcSwitchImportDeeplink({
-    provider: provider.value,
+  return importToCcSwitch(action, {
+    provider: selectedProvider,
     apiKey: key.value,
     providerName: props.apiKey?.name || 'codex-proxy-rs',
   })
@@ -63,5 +65,10 @@ function importToClient() {
       </ZButton>
     </template>
   </ZDialog>
-  <ClientImportModal v-model="showImport" :provider="provider" @select="importToClient" />
+  <ClientImportModal
+    v-model="showImport"
+    :provider="provider"
+    @select="importToClient($event, 'open')"
+    @copy="importToClient($event, 'copy')"
+  />
 </template>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import type { CcSwitchImportAction } from '@/components/api-key-config-modal/client'
 import type { BuiltinProvider } from '@/providers/catalog'
-import { ZDialog, ZMenuItem } from '@codex-proxy/ui'
-import { AppWindow } from '@lucide/vue'
+import { ZDialog, ZIconButton, ZMenuItem, ZTooltip } from '@codex-proxy/ui'
+import { AppWindow, Copy } from '@lucide/vue'
 import { shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ProviderSelect from '@/components/ProviderSelect.vue'
@@ -10,14 +11,19 @@ import { platformIcon } from '@/providers/platformIcons'
 const props = defineProps<{ provider?: BuiltinProvider }>()
 const emit = defineEmits<{
   select: [provider: BuiltinProvider]
+  copy: [provider: BuiltinProvider]
   closed: []
 }>()
 const open = defineModel<boolean>({ default: false })
 const selectedProvider = shallowRef<BuiltinProvider>('openai')
 const { t } = useI18n({ useScope: 'global' })
 
-function select() {
-  emit('select', props.provider ?? selectedProvider.value)
+function handleAction(action: CcSwitchImportAction) {
+  const provider = props.provider ?? selectedProvider.value
+  if (action === 'copy')
+    emit('copy', provider)
+  else
+    emit('select', provider)
   open.value = false
 }
 </script>
@@ -35,7 +41,7 @@ function select() {
       <div
         class="flex items-center gap-1 rounded-z-sm bg-z-fill-quaternary pr-3 shadow-z-tertiary transition-colors hover:bg-z-bg-text-hover has-focus-visible:bg-z-bg-text-hover motion-reduce:transition-none"
       >
-        <ZMenuItem class="min-h-18 min-w-0 py-3 hover:bg-transparent!" @click="select">
+        <ZMenuItem class="min-h-18 min-w-0 py-3 hover:bg-transparent!" @click="handleAction('open')">
           <template #icon>
             <span class="grid size-9 place-items-center rounded-z bg-z-fill-quaternary text-z-text-secondary">
               <AppWindow class="size-5" aria-hidden="true" />
@@ -46,6 +52,11 @@ function select() {
             <span class="text-xs leading-5 font-normal text-z-text-secondary">{{ t('keys.configuration.ccSwitchDescription') }}</span>
           </span>
         </ZMenuItem>
+        <ZTooltip :content="t('keys.configuration.copyImportLink')" placement="top">
+          <ZIconButton text class="shrink-0" :aria-label="t('keys.configuration.copyImportLink')" @click="handleAction('copy')">
+            <Copy class="size-4" aria-hidden="true" />
+          </ZIconButton>
+        </ZTooltip>
         <a
           href="https://github.com/farion1231/cc-switch"
           target="_blank"

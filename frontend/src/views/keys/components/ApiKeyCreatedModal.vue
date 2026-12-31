@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CcSwitchImportAction } from '@/components/api-key-config-modal/client'
 import type { BuiltinProvider } from '@/providers/catalog'
 import { ZButton } from '@codex-proxy/ui'
 
@@ -11,7 +12,7 @@ import ClientImportModal from '@/components/ClientImportModal.vue'
 defineProps<{ createdKey: string }>()
 
 const emit = defineEmits<{
-  importClient: [provider: BuiltinProvider]
+  importClient: [provider: BuiltinProvider, action: CcSwitchImportAction]
   closed: []
 }>()
 
@@ -39,5 +40,9 @@ const showImport = shallowRef(false)
       </ZButton>
     </template>
   </ApiKeyResultDialog>
-  <ClientImportModal v-model="showImport" @select="emit('importClient', $event)" />
+  <ClientImportModal
+    v-model="showImport"
+    @select="emit('importClient', $event, 'open')"
+    @copy="emit('importClient', $event, 'copy')"
+  />
 </template>

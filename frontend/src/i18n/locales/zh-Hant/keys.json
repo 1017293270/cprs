@@ -23,6 +23,8 @@
       "importTo": "導入到",
       "selectImportTool": "選擇要導入的工具",
       "ccSwitchDescription": "管理和切換 AI 客戶端配置",
+      "copyImportLink": "複製導入連結",
+      "importLinkCopied": "導入連結已複製，內含完整密鑰，請僅傳送給信任的人",
       "viewOnGitHub": "在 GitHub 查看 {name}"
     },
     "actions": {

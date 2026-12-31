@@ -23,6 +23,8 @@
       "importTo": "インポート先",
       "selectImportTool": "インポート先のツールを選択",
       "ccSwitchDescription": "AI クライアントの設定を管理・切り替え",
+      "copyImportLink": "インポートリンクをコピー",
+      "importLinkCopied": "インポートリンクをコピーしました。API キー全体が含まれているため、信頼できる人にのみ共有してください",
       "viewOnGitHub": "GitHub で {name} を表示"
     },
     "actions": {

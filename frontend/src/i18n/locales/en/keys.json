@@ -23,6 +23,8 @@
       "importTo": "Import",
       "selectImportTool": "Choose a tool to import into",
       "ccSwitchDescription": "Manage AI client configurations",
+      "copyImportLink": "Copy import link",
+      "importLinkCopied": "Import link copied. It contains the full API key. Share it only with people you trust",
       "viewOnGitHub": "View {name} on GitHub"
     },
     "actions": {

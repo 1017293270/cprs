@@ -1,5 +1,7 @@
 import type { BuiltinProvider } from '@/providers/catalog'
 import { API_BASE_URL } from '@/api/constants'
+import { useCopyText } from '@/composables/useCopyText'
+import { t } from '@/i18n'
 
 const clientPresets = {
   openai: { app: 'codex', model: 'gpt-6-luna' },
@@ -84,6 +86,8 @@ api_backend = "responses"`,
   }
 }
 
+export type CcSwitchImportAction = 'open' | 'copy'
+
 interface CcSwitchImportInput {
   provider: BuiltinProvider
   apiKey: string
@@ -147,6 +151,20 @@ export function buildCcSwitchImportDeeplink(input: CcSwitchImportInput): string 
   ]
 
   return `ccswitch://v1/import?${new URLSearchParams(entries).toString()}`
+}
+
+export function useCcSwitchImport() {
+  const copyText = useCopyText()
+  return (action: CcSwitchImportAction, input: CcSwitchImportInput) => {
+    const link = buildCcSwitchImportDeeplink(input)
+    if (action === 'copy') {
+      return copyText(link, {
+        successText: t('keys.configuration.importLinkCopied'),
+      })
+    }
+
+    window.location.href = link
+  }
 }
 
 function encodeBase64(value: string) {

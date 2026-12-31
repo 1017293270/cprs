@@ -297,7 +297,8 @@ watch([showFormModal, showBatchEdit], ([editor, batch]) => {
 
     <ClientImportModal
       v-model="showImportKeyModal"
-      @select="importSelectedKey"
+      @select="importSelectedKey($event, 'open')"
+      @copy="importSelectedKey($event, 'copy')"
       @closed="selectedImportKey = null"
     />
 

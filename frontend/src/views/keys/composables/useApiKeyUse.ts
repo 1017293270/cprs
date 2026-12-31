@@ -1,8 +1,9 @@
 import type { ApiKey } from '@/api'
+import type { CcSwitchImportAction } from '@/components/api-key-config-modal/client'
 import type { BuiltinProvider } from '@/providers/catalog'
 import { onScopeDispose, shallowRef } from 'vue'
 import { revealApiKey } from '@/api'
-import { buildCcSwitchImportDeeplink } from '@/components/api-key-config-modal/client'
+import { useCcSwitchImport } from '@/components/api-key-config-modal/client'
 import { useCopyText } from '@/composables/useCopyText'
 import { useRequestState } from '@/composables/useRequestState'
 import { t } from '@/i18n'
@@ -13,6 +14,7 @@ type KeyRevealAction = 'copy' | 'use' | 'import'
 // 明文读取、复制、展示与导入共用生命周期，列表数据不保存明文。
 export function useApiKeyUse() {
   const copyText = useCopyText()
+  const importToCcSwitch = useCcSwitchImport()
   const revealingKeys = shallowRef(new Map<string, KeyRevealAction>())
   const revealRequest = useRequestState()
   const showUseKeyModal = shallowRef(false)
@@ -29,11 +31,11 @@ export function useApiKeyUse() {
     showCreatedKeyModal.value = true
   }
 
-  function importCreatedKey(provider: BuiltinProvider) {
+  function importCreatedKey(provider: BuiltinProvider, action: CcSwitchImportAction) {
     if (!createdKey.value)
       return
 
-    window.location.href = buildCcSwitchImportDeeplink({
+    return importToCcSwitch(action, {
       apiKey: createdKey.value,
       provider,
       providerName: createdKeyName.value || 'codex-proxy-rs',
@@ -53,12 +55,12 @@ export function useApiKeyUse() {
     showImportKeyModal.value = true
   }
 
-  function importSelectedKey(provider: BuiltinProvider) {
+  function importSelectedKey(provider: BuiltinProvider, action: CcSwitchImportAction) {
     const apiKey = selectedImportKey.value
     if (!apiKey)
       return
     return withPlaintextKey(apiKey, 'import', (key) => {
-      window.location.href = buildCcSwitchImportDeeplink({
+      return importToCcSwitch(action, {
         apiKey: key,
         provider,
         providerName: apiKey.name || apiKey.prefix || 'codex-proxy-rs',

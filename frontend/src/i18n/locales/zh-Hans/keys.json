@@ -23,6 +23,8 @@
       "importTo": "导入到",
       "selectImportTool": "选择要导入的工具",
       "ccSwitchDescription": "管理和切换 AI 客户端配置",
+      "copyImportLink": "复制导入链接",
+      "importLinkCopied": "导入链接已复制，内含完整密钥，请仅发送给可信的人",
       "viewOnGitHub": "在 GitHub 查看 {name}"
     },
     "actions": {
